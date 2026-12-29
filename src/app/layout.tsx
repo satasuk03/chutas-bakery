@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Prompt, Sarabun } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import JsonLd from "@/components/layout/JsonLd";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
@@ -36,6 +37,11 @@ const sarabun = Sarabun({
   subsets: ["thai"],
   weight: ["400", "500", "600", "700"],
 });
+
+// The GA4 tag (G-PQJKXFVJHD) is configured inside this container, not here.
+// Every Google host it talks to must also be allowed by the CSP in
+// public/_headers, or the browser drops the request silently.
+const GTM_ID = "GTM-K6BD57BR";
 
 // Lacquer, the navbar colour — tints the mobile browser chrome.
 export const viewport: Viewport = { themeColor: "#a81a10" };
@@ -96,6 +102,16 @@ export default function RootLayout({
       >
         <JsonLd />
         {children}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script id="gtm-init">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`}
+            </Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+            />
+          </>
+        )}
       </body>
     </html>
   );

@@ -19,10 +19,15 @@
 
 # 'unsafe-inline' for scripts is required: the static export inlines the RSC
 # payload and JSON-LD as <script> tags.
+# The Google hosts are for Tag Manager and the GA4 tag it loads (layout.tsx):
+# scripts come from googletagmanager.com, hits go to google-analytics.com and
+# analytics.google.com as fetches, with an image request as the fallback.
+# The property has Google signals on, which sends a second hit to google.com,
+# the visitor's country Google domain (google.co.th) and g.doubleclick.net.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.co.th; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.co.th; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
